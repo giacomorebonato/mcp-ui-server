@@ -1,0 +1,32 @@
+{
+  "name": "mcp-ui-server",
+  "version": "1.0.0",
+  "description": "MCP server for browser-based structured form input",
+  "module": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check": "biome check ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "bun-plugin-singlefile": "^1.0.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/bun": "latest",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^6.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.0"
+  }
+}
