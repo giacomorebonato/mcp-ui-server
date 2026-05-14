@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mcp-ui-server — Browser Forms for Terminal AI Agents</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    header p {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+    .cta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: white;
+      color: #667eea;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    section {
+      padding: 60px 0;
+    }
+    section:nth-child(even) {
+      background: white;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: #222;
+    }
+    h3 {
+      font-size: 1.25rem;
+      margin: 24px 0 12px;
+      color: #444;
+    }
+    .problem {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 20px;
+      border-radius: 4px;
+      margin: 24px 0;
+    }
+    .solution {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 20px;
+      border-radius: 4px;
+      margin: 24px 0;
+    }
+    code, pre {
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.9em;
+    }
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    pre {
+      background: #1e1e1e;
+      color: #d4d4d4;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin: 32px 0;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #667eea;
+    }
+    .tag {
+      display: inline-block;
+      background: #e9ecef;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin: 4px;
+    }
+    .demo {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 20px;
+      color: #d4d4d4;
+      font-family: monospace;
+      margin: 24px 0;
+    }
+    .demo .prompt { color: #6cc644; }
+    .demo .response { color: #79b8ff; }
+    .demo .action { color: #f9d0c4; }
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      color: #666;
+      border-top: 1px solid #eee;
+    }
+    .hn-share, .twitter-share {
+      display: inline-block;
+      margin: 8px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hn-share { background: #ff6600; color: white; }
+    .twitter-share { background: #1da1f2; color: white; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>🖥️ ➜ 🌐 ➜ ✅</h1>
+    <p>Terminal AI agents ask. Your browser answers. mcp-ui-server bridges the gap between structured input and terminal-only workflows.</p>
+    <div class="cta">
+      <a href="https://github.com/giacomorebonato/mcp-ui-server" class="btn btn-primary">⭐ Star on GitHub</a>
+      <a href="#install" class="btn btn-secondary">Get Started</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>The Problem</h2>
+    <div class="problem">
+      <strong>Terminal AI agents (Claude Code, opencode, aider) handle text well, but struggle with:</strong>
+      <ul style="margin: 12px 0 0 20px;">
+        <li>Dropdown menus with many options</li>
+        <li>Arrays of objects (e.g., list of contacts)</li>
+        <li>Nested forms (e.g., address inside a person object)</li>
+        <li>HTML input types: dates, color pickers, ranges, file uploads</li>
+      </ul>
+    </div>
+    <p>MCP's built-in <a href="https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation">elicitation protocol</a> only supports flat objects with primitive types — no arrays, no nesting, no rich widgets.</p>
+  </div>
+</section>
+
+<section style="background: white;">
+  <div class="container">
+    <h2>The Solution</h2>
+    <div class="solution">
+      <strong>One MCP tool: <code>render_form</code></strong>. Pass a JSON Schema. The server opens a browser form on localhost. You fill it. The data flows back to the agent.
+    </div>
+
+    <div class="demo">
+<span class="prompt">User:</span> Ask me for my age (must be 18+) and favorite color using a form.
+
+<span class="action">Agent calls render_form with schema:</span>
+{
+  "type": "object",
+  "properties": {
+    "age": { "type": "number", "minimum": 18 },
+    "favoriteColor": { "type": "string", "x-widget": "color" }
+  }
+}
+
+<span class="action">🌐 Browser opens at localhost:{port}/{uuid}</span>
+<span class="response">✅ User submits: { "age": 25, "favoriteColor": "#ff6600" }</span>
+<span class="action">📨 Data returned to agent. Tab auto-closes.</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Supported Field Types</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Primitives</h3>
+        <p>Text, email, URL, number, boolean, date, datetime-local</p>
+      </div>
+      <div class="card">
+        <h3>Choices</h3>
+        <p>Select dropdowns via <code>enum</code>. Color pickers via <code>x-widget: "color"</code>. Range sliders via <code>x-widget: "range"</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Collections</h3>
+        <p>Arrays of primitives or objects with add/remove. Nested objects as fieldsets.</p>
+      </div>
+      <div class="card">
+        <h3>Validation</h3>
+        <p>Client-side from JSON Schema. Server-side via Zod. Inline errors, required fields.</p>
+      </div>
+    </div>
+
+    <p>All powered by standard JSON Schema + optional <code>x-*</code> UI hints. No custom DSL to learn.</p>
+  </div>
+</section>
+
+<section style="background: white;" id="install">
+  <div class="container">
+    <h2>Installation</h2>
+    <p>Requires <a href="https://bun.sh">Bun</a> v1.3.14+.</p>
+
+    <pre># Clone
+git clone https://github.com/giacomorebonato/mcp-ui-server.git
+cd mcp-ui-server
+
+# Install dependencies
+bun install
+
+# Run (builds SPA on first run)
+bun run src/index.ts</pre>
+
+    <h3>Add to your MCP client</h3>
+    <p>For <strong>opencode</strong>, add to <code>~/.config/opencode/opencode.json</code>:</p>
+    <pre>{
+  "mcp": {
+    "mcp-ui-server": {
+      "command": ["bun", "run", "/absolute/path/to/mcp-ui-server/src/index.ts"],
+      "enabled": true,
+      "type": "local"
+    }
+  }
+}</pre>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How It Works</h2>
+    <ol style="margin: 16px 0 16px 20px;">
+      <li><strong>Agent calls tool</strong> — passes JSON Schema + optional UI title/description</li>
+      <li><strong>Server starts</strong> — ephemeral <code>Bun.serve</code> on random localhost port</li>
+      <li><strong>Browser opens</strong> — cross-platform via <code>open</code> / <code>xdg-open</code> / <code>start</code></li>
+      <li><strong>React SPA renders</strong> — fetches schema from API, builds form dynamically</li>
+      <li><strong>User fills & submits</strong> — validated client-side + server-side with Zod</li>
+      <li><strong>Tab auto-closes</strong> — data returned to agent as tool result</li>
+    </ol>
+
+    <p>If the browser can't open automatically, the agent displays the URL for manual opening. Timeout defaults to 5 minutes (configurable).</p>
+  </div>
+</section>
+
+<section style="background: white;">
+  <div class="container">
+    <h2>Tech Stack</h2>
+    <p></p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      <span class="tag">Bun</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">@modelcontextprotocol/sdk</span>
+      <span class="tag">Zod</span>
+      <span class="tag">React</span>
+      <span class="tag">Biome</span>
+    </div>
+
+    <p style="margin-top: 24px;">No separate CSS framework. No form library (RJSF is ~200KB, we needed full control over submit/close behavior). Single binary via <code>bun build --compile</code>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Share</h2>
+    <p>Built this? Tell the world. Terminal AI deserves better input.</p>
+    <div style="margin-top: 16px;">
+      <a class="hn-share" href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fgiacomorebonato%2Fmcp-ui-server&t=mcp-ui-server%3A%20Browser%20forms%20for%20terminal%20AI%20agents">📰 Submit to Hacker News</a>
+      <a class="twitter-share" href="https://twitter.com/intent/tweet?text=mcp-ui-server%3A%20Browser-based%20structured%20input%20for%20terminal%20AI%20agents%20%F0%9F%96%A5%EF%B8%8F%E2%9E%9C%F0%9F%8C%90%E2%9E%9C%E2%9C%85%0A%0Ahttps%3A%2F%2Fgithub.com%2Fgiacomorebonato%2Fmcp-ui-server">🐦 Tweet this</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>MIT Licensed · <a href="https://github.com/giacomorebonato/mcp-ui-server">GitHub</a> · Built with Bun + React + Zod</p>
+  </div>
+</footer>
+
+</body>
+</html>
